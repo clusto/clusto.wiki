@@ -2,7 +2,7 @@ Clusto is an infrastructure organization tool.
 
 You've got infrastructure.  Lots of it.  You've got racks, servers, switches, smart PDUs, web clusters, virtual machines, and databases, all housed in multiple colocation facilities.  You need a way to keep track of your inventory, where it is, and how it's connected, and you want to manage it with simple tools.
 
-Clusto can help.  Clusto can help you represent your infrastructure using a number of pre-written types (racks, servers, switches, etc) or you can define your own types in a simple Python framework.  You can interact with your data using the included command-line tools or a browser-friendly web interface.  You can write your own tools using the clusto Python library or an HTTP/REST API.
+Clusto can help.  With Clusto, you can represent your infrastructure using a number of pre-defined types (racks, servers, switches, etc) or you can define your own types in a simple Python framework.  You can interact with your infrastructure using the included command-line tools or a browser-friendly web interface.  You can write your own tools using the clusto Python library or an HTTP/REST API.
 
 Clusto comes with Drivers to support the following types of hardware:
 
