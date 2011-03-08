@@ -96,3 +96,81 @@ This is a simple catch-all "give me some hosts" function.  You can pass one of t
 * MAC address
 
 This function is used by the script <tt>clusto-info</tt> to find information about an Entity.
+
+# <tt>clusto.drivers</tt>: base and example drivers
+
+All Driver classes in Clusto descend from the base class <tt>Driver</tt>.  This class implements basic functionality useful to all Drivers.  Using the functions in <tt>Driver</tt>, a Driver class usually need not ever access clusto's database layer directly.  All attributes can be read and written through the methods of the Driver class.
+
+The Driver class provides functions for the following:
+
+* Selecting the appropriate Driver for an Entity
+* Attribute listing and setting
+* A "contains" relationship for all Drivers
+
+## Driver selection
+
+To wrap an Entity in an instance of the appropriate Driver class, one simply creates an instance of <tt>Driver</tt>:
+
+```pycon
+>>> server = clusto.get_by_name('server1')
+>>> entity = server.entity
+>>> entity
+Entity(name=server1, driver=penguinserver, clustotype=server, version=20943, deleted_at_version=None)
+>>> Driver(entity)
+PenguinServer(name=server1, type=server, driver=penguinserver)
+```
+Usually it is not necessary to work directly with Entities like this.
+
+Note what happened on that last line: we attempted to instantiate an instance of class <tt>Driver</tt>, but instead, we got back an instance of class <tt>PenguinServer</tt>.  <tt>Driver</tt> uses some special Python magic under the hood to pull off this sleight of hand.  <tt>Driver</tt> keeps a registry of driver names for all of its subclasses through the use of a Python "metaclass" (the __metaclass__ class attribute).  When one attempts to directly instantiate a Driver for an Entity, the <tt>Driver</tt> instance turns itself into an instance of the appropriate class (in this case, <tt>PenguinServer</tt>) by assigning to <tt>self.__class__</tt>.  This is somewhat unorthodox (but accepted and well-defined) Python trickery, but the end result is a very intuitive code interface.
+
+## Implementing a new Driver
+
+Let's make a new kind of rack.  This is going to be a half-height rack with just 20 rack units, made by an imaginary company called Acme.  We'll use the <tt>BasicRack</tt> driver shipped with clusto:
+
+```python
+#!/usr/bin/python
+
+from clusto.drivers.locations.racks import BasicRack
+
+class AcmeHalfHeighRack(BasicRack):
+    # Every Driver must specify a _clusto_type
+    _clusto_type = "rack"
+
+    # Every Driver must specify a unique _driver_name.  It should be a lowercase version of the Driver name.
+    _driver_name = "acmehalfheighrack"
+
+    _properties = {'minu':1,
+                   'maxu':20}
+```
+
+That's it!  BasicRack does the rest of the work.  In fact, BasicRack even provides a <tt>_clusto_type</tt> class property, so it was not strictly necessary to specify one in <tt>AcmeHalfHeightRack</tt>.  If Acme's half-height racks can do something special (perhaps remote, unattended ejection of servers?), then we can provide access to this functionality by adding class methods to <tt>AcmeHalfHeightRack</tt>.
+
+Let's create a new half-height rack:
+
+```pycon
+>>> rack = AcmeHalfHeightRack("rack2")
+>>> rack
+AcmeHalfHeightRack(name=rack2, type=rack, driver=acmehalfheighrack)
+```
+
+The rack has been created and added to the database.  Now let's create a server and add it to the rack at position 10:
+
+```pycon
+>>> rack.insert(PenguinServer("server2"), 10)
+```
+
+Just to make sure our half-height rack type enforces the fact that it only has 20 positions available, let's try creating a third server and putting it in position 30:
+
+```pycon
+>>> rack.insert(PenguinServer("server3"), 30)
+Traceback (most recent call last):
+...
+```
+
+rack.insert() raised an exception because the specified position is too high.
+
+Finally, let's list what's in our rack:
+
+```pycon
+>>> rack.contents()
+[PenguinServer(name=server2, type=server, driver=penguinserver)]
