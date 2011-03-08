@@ -174,3 +174,4 @@ Finally, let's list what's in our rack:
 ```pycon
 >>> rack.contents()
 [PenguinServer(name=server2, type=server, driver=penguinserver)]
+```
