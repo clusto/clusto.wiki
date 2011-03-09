@@ -40,7 +40,7 @@ Clusto understands that one Entity can contain another.  Let's add the rack to t
 >>> datacenter.insert(rack)
 ```
 
-Now let's add the switch and the server to the rack.  We'll need to specify the U position:
+Now, let's tell clusto that the server and the switch are in the rack.  We'll need to specify a rack position (U position) for each.  We'll put the switch at position 1 and the server at position 2:
 
 ```pycon
 >>> rack.insert(switch, 1)
