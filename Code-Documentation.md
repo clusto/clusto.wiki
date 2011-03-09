@@ -212,3 +212,60 @@ Attributes have four components:
 * **value**: A piece of data.  This can be a Python <tt>string</tt>, an <tt>int</tt>, a <tt>datetime</tt>, or another Entity (or Driver-wrapped Entity).  In the case of an Entity, the Attribute constitutes a _relationship_.  This is how connections between Entities are made.  The "contains" relationship uses a _relationship_ Attribute with a key of <tt>\_contains</tt>.
 * **number**: Distinct from an integer **value**, this field enables the creation of an ordered list of Attributes sharing the same **key** and **subkey**.  For example, Racks use this to indicate a device's rack position.
 
+## Properties
+
+When we wrote our <tt>AcmeHalfHeightRack</tt> above, we included a class field called <tt>\_properties</tt>.  <tt>Driver</tt> uses this field when a Driver is instantiated (i.e. when a new Entity is created) to create a set of Attributes.  These property Attributes are exposed as normal Python object properties.  For example:
+
+
+```python
+#!/usr/bin/python
+
+from clusto.drivers.locations.racks import BasicRack
+
+class AcmeHalfHeighRack(BasicRack):
+    _driver_name = "acmehalfheighrack"
+
+    _properties = {'minu':1,
+                   'maxu':20}
+```
+
+```pycon
+>>> rack = AcmeHalfHeightRack("rack4")
+>>> rack.maxu
+20
+```
+
+When we instantiated rack4, Attributes were added corresponding to the properties listed in <tt>\_properties</tt>, with the values specified.  These properties can be accessed as <tt>rack.minu</tt> and <tt>rack.maxu</tt>.  By default, properties created in this way can be assigned to change the value of the underlying Attribute.  We could instead specify a value of <tt>None</tt> in <tt>\_properties</tt>, in which case the Attribute would still be exposed as a Python object property, but no Attribute would be created until the property was explicitly assigned a value.
+
+## Setting attributes
+
+To set a non-property Attribute in a Driver, call self.set_attr().  At minimum, you must specify a <tt>key</tt> and <tt>value</tt>.  You may also specify a subkey to distinguish between attributes.  <tt>set_attr</tt> enforces that at most one Attribute with the specified <tt>key</tt> (and <tt>subkey</tt>, if provided) is already set for the Entity, and replaces it if it exists.  If you try to call <tt>set_attr</tt> when the Entity already has multiple Attributes with matching keys, then an exception is raised.  Note that not passing a <tt>subkey</tt> means that ANY subkey is allowed to match.
+
+## Setting multiple attributes with the same key
+
+In many cases, you actually want to set more than one Attribute at a time with the same <tt>key</tt> and <tt>subkey</tt>.  For example, <tt>BasicRack</tt> wants to set multiple "_contains" attributes to represent its relationship to all of the devices contained within it.  To do this, use <tt>self.add_attr()</tt>.  Again, you specify a <tt>key</tt>, an optional <tt>subkey</tt>, and a <tt>value</tt>.  
+
+There is no special restriction on uniqueness among Attribute keys for a given Entity.  In other words, it is perfectly allowable add two or more attributes with idential <tt>key</tt> and <tt>subkey</tt> to an Entity.  If you'd like, you can order them using the <tt>number</tt> argument.  You can specify your own number, but it's much easier to simply let Clusto allocate numbers for you.  To do this, pass <tt>number=True</tt>.  This tells Clusto to assign the next available number for this <tt>key</tt> on this Entity.  Note: these numbers are unique per <tt>key</tt>, ignoring the <tt>subkey</tt>.  Here's an example to illustrate this distinction:
+
+```pycon
+>>> server.add_attr("test", "value1", subkey="foo", number=True)
+Attribute(key='key',value='value1',subkey='foo',number=0,datatype='string',version=20795,deleted_at_version=None)
+
+>>> server.add_attr("test", "value2", subkey="bar", number=True)
+Attribute(key='key',value='value2',subkey='bar',number=1,datatype='string',version=20797,deleted_at_version=None)
+```
+
+In this example, the first Attribute was created with the first available number, 0.  The second Attribute was assigned a value of 1 because an Attribute with a <tt>key</tt> of "test" had already been created.  The differing <tt>subkey</tt> was ignored for the purpose of assigning a <tt>number</tt>.
+
+## Retrieving Attributes
+
+At first glance, it may seem odd that there is no corresponding <tt>get_attr</tt> function to match <tt>set_attr</tt>.  In practice, <tt>set_attr</tt> is rarely called directly.  If your Driver needs to work with a singleton Attribute, the best way to do this is through the <tt>\_properties</tt> system described above.
+
+For all other Attributes, use <tt>self.attrs</tt> to retrieve a list of all attributes for the Entity.  You can pass arguments to <tt>self.attrs</tt> to filter the list of Attributes returned:
+
+* <tt>key</tt>, <tt>subkey</tt>, <tt>value</tt>: Retrieve only Attributes with matching properties.  If one of these is not specified, then any value is allowed.
+* <tt>regex</tt>: Pass <tt>regex=True</tt> to specify that <tt>key</tt>, <tt>subkey</tt>, and <tt>value</tt> matching uses regular expressions.
+* <tt>number</tt>: Pass <tt>number=True</tt> to retrieve only Attributes with a <tt>number</tt> set.  Pass <tt>number=False</tt> to retrieve only Attributes with a number set.  By default, Attributes are returned without regard to their <tt>number</tt>.
+* <tt>clusto_types</tt>, <tt>clusto_drivers</tt>: Like <tt>clusto.get_entities</tt>, limit the type and/or driver of entities referred to by a <i>relationship</i> Attribute.
+
+For examples, see the source code for Drivers included with clusto.
