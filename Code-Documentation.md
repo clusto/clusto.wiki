@@ -176,3 +176,36 @@ Finally, let's list what's in our rack:
 >>> rack.contents()
 [PenguinServer(name=server2, type=server, driver=penguinserver)]
 ```
+
+# The "contains" Relationship
+
+By default, any Entity can contain any other Entity.  For example, a datacenter can contain a rack:
+
+```pycon
+>>> datacenter = EquinixDatacenter("dc2")
+>>> rack = APCRack("rack2")
+>>> datacenter.insert(rack)
+```
+
+You can test whether one Entity contains another by using the standard python **in** operator:
+
+```pycon
+>>> rack in datacenter
+True
+```
+
+Clusto uses the terms "parent" and "child" to describe the "contains" relationship.  If A contains B, then A is the "parent" of B.  If A also contains C, then B and C are "siblings".  The Driver class provides the following functions to make use of the "contains" relationship:
+
+* <tt>driver.contents()</tt>: Returns a list of every Entity contained in this Entity.  Pass <tt>search_children=True</tt> to request that contents be retrieved from this Entity's contents, and from their contents, as far down the tree as possible.  For example, requesting a datacenter's contents with <tt>search_children</tt> will return every Entity contained inside that datacenter.  Note, this operation can be slow.
+* <tt>driver.parents()</tt>: Returns a list of every Entity that contains this Entity.  Pass <tt>search_parents=True</tt> to follow the parent relationship up as far as it goes, much like <tt>search_children</tt>.
+
+By default, every Driver provides an <tt>insert()</tt> that allows it to contain any kind of Driver.  Additionally, any given Entity can only be contained in one other Entity, so it is not possible to add a server to multiple racks.  A Driver class can override <tt>insert()</tt> to restrict the types of Entities that can be inserted into it, or relax the constraint that an Entity can have only one parent.  The Pool driver overrides <tt>insert()</tt> to allow an Entity to be a member of multiple Pools.
+
+# Attributes
+
+Attributes are the method of storing information about an Entity.  Attributes have four components:
+
+* **key**: Any text string.  This is often used to identify the Driver that cares about this Attribute.
+* **subkey**: Any text string.  This is often used to differentiate between the types of Attributes a Driver may store.
+* **value**: A piece of data.  This can be a Python <tt>string</tt>, an <tt>int</tt>, a <tt>datetime</tt>, or another Entity (or Driver-wrapped Entity).  In the case of an Entity, the Attribute constitutes a **relationship**.  This is how connections between Entities are made.  The "contains" relationship uses a **relationship** Attribute with a key of <tt>\_contains</tt>.
+
