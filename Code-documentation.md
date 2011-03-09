@@ -21,7 +21,7 @@ from clusto.scripthelpers import init_script
 init_script()
 ```
 
-Running <tt>clusto-shell</tt> will give you an interactive python shell in which almost all of these steps have been performed.  The only step you'll need to execute in <tt>clusto-shell</tt> is <tt>from clusto.drivers import *</tt>.
+Running <tt>clusto-shell</tt> will give you an interactive python shell in which almost all of these steps have been performed.  The only step you'll need to execute is <tt>from clusto.drivers import *</tt>.
 
 # Types and Drivers
 
