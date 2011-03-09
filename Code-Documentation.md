@@ -1,4 +1,4 @@
-# Code Overview
+# Code Documentation
 
 There are four basic components in the Clusto source code:
 
