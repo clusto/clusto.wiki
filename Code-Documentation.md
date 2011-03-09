@@ -203,9 +203,12 @@ By default, every Driver provides an <tt>insert()</tt> that allows it to contain
 
 # Attributes
 
-Attributes are the method of storing information about an Entity.  Attributes have four components:
+Attributes are the method of storing information about an Entity.  A Driver provides a high level interface to a piece of equipment (or a logical unit like a virtual server), and it implements this behind the scenes by reading and writing Attributes.
+
+Attributes have four components:
 
 * **key**: Any text string.  This is often used to identify the Driver that cares about this Attribute.
 * **subkey**: Any text string.  This is often used to differentiate between the types of Attributes a Driver may store.
-* **value**: A piece of data.  This can be a Python <tt>string</tt>, an <tt>int</tt>, a <tt>datetime</tt>, or another Entity (or Driver-wrapped Entity).  In the case of an Entity, the Attribute constitutes a **relationship**.  This is how connections between Entities are made.  The "contains" relationship uses a **relationship** Attribute with a key of <tt>\_contains</tt>.
+* **value**: A piece of data.  This can be a Python <tt>string</tt>, an <tt>int</tt>, a <tt>datetime</tt>, or another Entity (or Driver-wrapped Entity).  In the case of an Entity, the Attribute constitutes a _relationship_.  This is how connections between Entities are made.  The "contains" relationship uses a _relationship_ Attribute with a key of <tt>\_contains</tt>.
+* **number**: Distinct from an integer **value**, this field enables the creation of an ordered list of Attributes sharing the same **key** and **subkey**.  For example, Racks use this to indicate a device's rack position.
 
