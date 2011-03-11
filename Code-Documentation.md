@@ -43,7 +43,7 @@ Every Entity in Clusto has a name, and no two Entities may have the same name, e
 
 This function provides a way to get a list of entities, filtered in a variety of ways.  You can specify one or more of the following filters as arguments to <tt>get_entities</tt>:
 
-* <tt>names</tt>: A list of exact name sof entities to match.
+* <tt>names</tt>: A list of exact names of entities to match.
 * <tt>clusto_types</tt>: A list of Type names to match.  Entities must be of one of the Types specified in order to match.  You may also specify a Driver to specify that Entities of the same type as that Driver should be found.  For example, <tt>clusto_types=[APCRack]</tt> will find all Entities that are **racks**, not just those that have the Driver APCRack.
 * <tt>clusto_drivers</tt>: A list of Drivers to match.  Note that the Driver class heirarchy is ignored; searching for a Driver will not return Entities of a Driver type descendant from that Driver.  For example, specifying <tt>clusto_drivers=[BasicRack]</tt> will not find you any APCRack Entities.
 * <tt>attrs</tt>: A list of attribute specifications to match.  Each member of the list passed should be a dictionary with one or more of the following keys: <tt>key</tt>, <tt>number</tt>, <tt>subkey</tt>, and <tt>value</tt>.  More on Attributes later.
@@ -265,7 +265,7 @@ For all other Attributes, use <tt>self.attrs</tt> to retrieve a list of all attr
 
 * <tt>key</tt>, <tt>subkey</tt>, <tt>value</tt>: Retrieve only Attributes with matching properties.  If one of these is not specified, then any value is allowed.
 * <tt>regex</tt>: Pass <tt>regex=True</tt> to specify that <tt>key</tt>, <tt>subkey</tt>, and <tt>value</tt> matching uses regular expressions.
-* <tt>number</tt>: Pass <tt>number=True</tt> to retrieve only Attributes with a <tt>number</tt> set.  Pass <tt>number=False</tt> to retrieve only Attributes with a number set.  By default, Attributes are returned without regard to their <tt>number</tt>.
+* <tt>number</tt>: Pass <tt>number=True</tt> to retrieve only Attributes with a <tt>number</tt> set.  Pass <tt>number=False</tt> to retrieve only Attributes with no number set (or number set to None).  By default, Attributes are returned without regard to their <tt>number</tt>.
 * <tt>clusto_types</tt>, <tt>clusto_drivers</tt>: Like <tt>clusto.get_entities</tt>, limit the type and/or driver of entities referred to by a <i>relationship</i> Attribute.
 
 For examples, see the source code for Drivers included with clusto.
