@@ -5,4 +5,5 @@ Add the following to your /etc/apt/sources.list
 
 Update the index and install clusto:
 ```# aptitude update
+
    # aptitude install clusto```
