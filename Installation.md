@@ -27,7 +27,7 @@ As root:
     # cp contrib/* /var/lib/clusto/
 
 You may need to install additional python libraries for certain features of clusto to function properly.
-    *SQLAlchemy: [[http://www.sqlalchemy.org/]]
+   *SQLAlchemy: [[http://www.sqlalchemy.org/]]
     *setuptools: [[http://peak.telecommunity.com/]]
     *scapy: [[http://www.secdev.org/projects/scapy/doc/]]
     *ipython: [[http://ipython.scipy.org/moin/]]
