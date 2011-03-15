@@ -39,7 +39,7 @@ You may need to install additional python libraries for certain features of clus
 ## Configuration 
 Clusto is built on top of SQLAlchemy and therefore should work with any backend database available to that library. For the same of simplicity, the following documentation assumes you are using a MySQL backend.
 
-Create a MySQL database
+### Create a MySQL database
     # aptitude install mysql-server
     # aptitude install python-mysqldb
     # mysql -u root
