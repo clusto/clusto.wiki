@@ -1,8 +1,38 @@
 ## From a debian package
 Add the following to your /etc/apt/sources.list
 
-```deb http://mirrors.digg.com/digg digg-public-lenny main contrib non-free```
+     deb http://mirrors.digg.com/digg digg-public-lenny main contrib non-free
 
 Update the index and install clusto:
     # aptitude update
     # aptitude install clusto
+
+## Building an rpm package
+You may need to install rpmdevtools beforehand, or run the rpmbuild as root:
+
+    $ cd rpm/
+    $ ./make_tarball.sh
+    $ rpmbuild -ta clusto-$VERSION.tar.gz
+
+## From source 
+
+    $ git clone git://github.com/digg/clusto.git
+    $ cd clusto
+    $ python setup.py build
+
+As root:
+    # python setup.py install
+    # mkdir /etc/clusto /var/lib/clusto
+    # cp conf/* /etc/clusto/
+    # cp contrib/* /var/lib/clusto/
+
+You may need to install additional python libraries for certain features of clusto to function properly.
+    * SQLAlchemy: http://www.sqlalchemy.org/
+    * setuptools: http://peak.telecommunity.com/
+    * scapy: http://www.secdev.org/projects/scapy/doc/
+    * ipython: http://ipython.scipy.org/moin/
+    * IPy: http://c0re.23.nu/c0de/IPy/
+    * MySQLdb: http://sourceforge.net/projects/mysql-python/
+    * libvirt: http://libvirt.org/
+    * simplejson: http://code.google.com/p/simplejson/
+
