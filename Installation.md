@@ -27,12 +27,12 @@ As root:
     # cp contrib/* /var/lib/clusto/
 
 You may need to install additional python libraries for certain features of clusto to function properly.
-* SQLAlchemy: http://www.sqlalchemy.org/
-* setuptools: http://peak.telecommunity.com/
-* scapy: http://www.secdev.org/projects/scapy/doc/
-* ipython: http://ipython.scipy.org/moin/
-* IPy: http://c0re.23.nu/c0de/IPy/
-* MySQLdb: http://sourceforge.net/projects/mysql-python/
-* libvirt: http://libvirt.org/
-* simplejson: http://code.google.com/p/simplejson/
++ SQLAlchemy: http://www.sqlalchemy.org/
++ setuptools: http://peak.telecommunity.com/
++ scapy: http://www.secdev.org/projects/scapy/doc/
++ ipython: http://ipython.scipy.org/moin/
++ IPy: http://c0re.23.nu/c0de/IPy/
++ MySQLdb: http://sourceforge.net/projects/mysql-python/
++ libvirt: http://libvirt.org/
++ simplejson: http://code.google.com/p/simplejson/
 
