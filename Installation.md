@@ -48,3 +48,12 @@ Clusto is built on top of SQLAlchemy and therefore should work with any backend 
     mysql> GRANT ALL PRIVILEGES ON clusto.* TO 'clustouser'@'localhost' IDENTIFIED BY 'clustopass';
     mysql> FLUSH PRIVILEGES;
 
+### Configure clusto.conf
+    vi /etc/clusto/clusto.conf
+    [clusto]
+    dsn = mysql://clustouser:clustopass@127.0.0.1/clusto
+
+### Creating tables
+Using the clusto-shell, create the tables.
+    # clusto-shell
+    In [1]: init-clusto()
