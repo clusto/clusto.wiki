@@ -59,4 +59,4 @@ Using the clusto-shell, create the tables.
     In [1]: init-clusto()
 
 
-[[### Ready for more??? See Using Clusto|Using Clusto|right]]
+[[Ready for more??? See Using Clusto|Using Clusto|]]
