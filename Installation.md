@@ -36,3 +36,15 @@ You may need to install additional python libraries for certain features of clus
     * libvirt: [[http://libvirt.org/]]
     * simplejson: [[http://code.google.com/p/simplejson/]]
 
+## Configuration 
+Clusto is built on top of SQLAlchemy and therefore should work with any backend database available to that library. For the same of simplicity, the following documentation assumes you are using a MySQL backend.
+
+Create a MySQL database
+    # aptitude install mysql-server
+    # aptitude install python-mysqldb
+    # mysql -u root
+
+    mysql> CREATE DATABASE clusto;
+    mysql> GRANT ALL PRIVILEGES ON clusto.* TO 'clustouser'@'localhost' IDENTIFIED BY 'clustopass';
+    mysql> FLUSH PRIVILEGES;
+
