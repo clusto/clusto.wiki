@@ -1,4 +1,4 @@
-[TOC]
+[toc]
 ## From a debian package
 Add the following to your /etc/apt/sources.list
 
