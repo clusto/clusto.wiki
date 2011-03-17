@@ -9,7 +9,7 @@ There are four basic components in the Clusto source code:
 
 # A simple script using Clusto
 
-If you followed the instructions on the [Installing Clusto](http://clusto.github.com/sphinx/getting_started.html) page, you should have a basic clusto configuration in /etc/clusto/clusto.conf.  Clusto scripts start with a call to <tt>init_script</tt> which reads this configuration file and sets up a connection to the clusto database:
+If you followed the instructions on the [[Installation]] page, you should have a basic clusto configuration in /etc/clusto/clusto.conf.  Clusto scripts start with a call to <tt>init_script</tt> which reads this configuration file and sets up a connection to the clusto database:
 
 ```python
 #!/usr/bin/python
