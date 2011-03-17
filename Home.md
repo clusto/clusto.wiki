@@ -33,6 +33,7 @@ Clusto is bundled with tools to help you manage your infrastructure:
 
 ### Advanced Concepts 
 * [[Code Documentation]]
+* [[Setting up a Dev Environment]]
 
 ### Older Documentation
 * [Installing Clusto](http://clusto.github.com/sphinx/getting_started.html) 
