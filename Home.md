@@ -34,6 +34,8 @@ Clusto is bundled with tools to help you manage your infrastructure:
 ### Advanced Concepts 
 * [[Code Documentation]]
 * [[Creating a Data Center]]
+* [[DHCP Server]]
+* [[SNMP Trap Listener]]
 * [[Pools]]
 * [[Transactions]]
 * [[Setting up a Dev Environment]]
