@@ -109,3 +109,9 @@ Connect power to an outlet
 >>> power = clusto.get_by_name('sjc1-000-pwr1')
 >>> server.connect_ports('pwr-nema-5', 0, power, 'aa1')
 ```
+
+# Set an attribute on an object
+```pycon
+>>> pool = clusto.get_by_name('n00b_read')
+>>> pool.set_attr(key='mysql', subkey='port', value=3309)
+```
