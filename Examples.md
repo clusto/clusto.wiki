@@ -48,6 +48,13 @@ Or, using list comprehensions:
 [PenguinServer(name=server4000, type=server, driver=penguinserver)]
 ```
 
+# Find all IPs bound to a given server
+```pycon
+>>> iplist = clusto.get_by_name('s0000').get_ips()
+>>> repr(iplist)
+```
+    ['10.2.128.107']
+
 # Find a host by MAC address
 
 ``` console
