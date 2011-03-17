@@ -25,9 +25,14 @@ Clusto is bundled with tools to help you manage your infrastructure:
 * and [more...](https://github.com/clusto/clusto/tree/master/src/scripts)
 
 
-# More information:
-* [[Examples]]
-* [Installing Clusto](http://clusto.github.com/sphinx/getting_started.html)
+# Documentation:
+### Getting Started
 * [[Installation]]
 * [[Using Clusto]]
+* [[Examples]]
+
+### Advanced Concepts 
 * [[Code Documentation]]
+
+### Older Documentation
+* [Installing Clusto](http://clusto.github.com/sphinx/getting_started.html) 
