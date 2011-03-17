@@ -35,6 +35,7 @@ Clusto is bundled with tools to help you manage your infrastructure:
 * [[Code Documentation]]
 * [[Transactions]]
 * [[Setting up a Dev Environment]]
+* [[SimpleEntityNameManager]]
 
 ### Older Documentation
 * [Installing Clusto](http://clusto.github.com/sphinx/getting_started.html) 
