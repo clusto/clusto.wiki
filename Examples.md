@@ -66,6 +66,17 @@ nic-eth(1)           mac = 00:11:22:33:44:55
 [PenguinServer(name=server4000, type=server, driver=penguinserver)]
 ```
 
+# Add a server to a pool
+```pycon
+>>> pool = clusto.get_by_name('development')
+>>> pool.insert(server)
+```
+
+# Remove a server from a pool
+```pycon
+>>> pool.remove(server)
+```
+
 # Find all hosts in the "web" pool in colo 3 and print rack and position
 
 ``` pycon
