@@ -77,6 +77,19 @@ nic-eth(1)           mac = 00:11:22:33:44:55
 >>> pool.remove(server)
 ```
 
+# Get a list of servers in a pool
+```pycon
+>>> servers = clusto.get_by_name('production').contents(clusto_types=['server'])
+>>> repr(servers)
+```
+    [BasicServer(name=s0014, type=server, driver=basicserver),
+    BasicServer(name=s0015, type=server, driver=basicserver),
+    BasicServer(name=s0016, type=server, driver=basicserver),
+    BasicServer(name=s0017, type=server, driver=basicserver),
+    BasicServer(name=s0018, type=server, driver=basicserver),
+    BasicServer(name=s0019, type=server, driver=basicserver),
+    ...
+
 # Find all hosts in the "web" pool in colo 3 and print rack and position
 
 ``` pycon
