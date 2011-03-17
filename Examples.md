@@ -3,7 +3,7 @@ The best way to explain what Clusto can do is to give some examples.  Examples s
 ```console
 $ clusto-shell
 ```
-```console
+```pycon 
 >>> from clusto.drivers import *
 ```
 
