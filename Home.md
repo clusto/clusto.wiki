@@ -36,7 +36,6 @@ Clusto is bundled with tools to help you manage your infrastructure:
 * [[Creating a Data Center]]
 * [[Transactions]]
 * [[Setting up a Dev Environment]]
-
 * [[RackFactory]]
 * [[SimpleEntityNameManager]]
 
