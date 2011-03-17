@@ -21,3 +21,26 @@ for x in hosts:
 manager = XenVMManager('xenmanager')
 [manager.insert(x) for x in hosts]
 ```
+
+Now that you have your host machines configured, allocate a new VM:
+
+```pycon
+vm = XenVirtualServer('xenvm1')
+vm.bind_ip_to_osport('192.168.1.51', 'eth0')
+vm.set_port_attr('nic-eth', 1, 'mac', '02:52:0a:00:00:01')
+vm.set_attr(key='system', subkey='memory', value=1024)
+vm.set_attr(key='system', subkey='disk', value=20)
+vm.set_attr(key='system', subkey='cpucount', value=1)
+manager.allocate(vm)
+
+vm.vm_create()         # Create the LVM logical volumes, define the domain
+vm.vm_start()          # Start the defined domain
+vm.vm_console()        # SSH to the host and open the VM's console
+vm.vm_stop()           # Shutdown the VM
+```
+
+If you already have IPManager and SimpleEntityNameManager instances setup, the command line tools should work as well:
+    $ clusto vm create --disk 20 --memory 1024
+    Created v1000
+    $ clusto vm start v1000
+
