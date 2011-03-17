@@ -1,4 +1,4 @@
-The best way to explain what Clusto can do is to give some examples.  Examples starting with "$" are command-line examples showing the invocation of a script bundled with Clusto.  Examples starting with ">>>" are Python examples run inside clusto-shell, a script bundled with Clusto.  For the latter, you'll need to import the clusto drivers:
+The best way to explain what Clusto can do is to give some examples.  Examples starting with `$` are command-line examples showing the invocation of a script bundled with Clusto.  Examples starting with `>>>` are Python examples run inside clusto-shell, a script bundled with Clusto.  For the latter, you'll need to import the clusto drivers:
 
 ```console
 $ clusto-shell
