@@ -80,21 +80,21 @@ nic-eth(1)           mac = 00:11:22:33:44:55
 ```
 
 # Server Creation workflow
-names = clusto.get_by_name('servernames')
-server = names.allocate(PenguinServer)
-
-# Put this server in a specific RU
 ```pycon
-rack = clusto.get_by_name('sjc1-000')
-rack.insert(server, 1)
+>>> names = clusto.get_by_name('servernames')
+>>> server = names.allocate(PenguinServer)
 
-# Connect eth0 to a switch port and bind a MAC address and IP
-switch = clusto.get_by_name('sjc1-000-sw1')
-server.connect_ports('nic-eth', 0, switch, 1)
-server.set_port_attr('nic-eth', 0, 'mac', '00:11:22:33:44:55')
-server.bind_ip_to_port('1.2.3.4', 'nic-eth', 0)
+Put this server in a specific RU
+>>> rack = clusto.get_by_name('sjc1-000')
+>>> rack.insert(server, 1)
 
-# Connect power to an outlet
-power = clusto.get_by_name('sjc1-000-pwr1')
-server.connect_ports('pwr-nema-5', 0, power, 'aa1')
+Connect eth0 to a switch port and bind a MAC address and IP
+>>> switch = clusto.get_by_name('sjc1-000-sw1')
+>>> server.connect_ports('nic-eth', 0, switch, 1)
+>>> server.set_port_attr('nic-eth', 0, 'mac', '00:11:22:33:44:55')
+>>> server.bind_ip_to_port('1.2.3.4', 'nic-eth', 0)
+
+Connect power to an outlet
+>>> power = clusto.get_by_name('sjc1-000-pwr1')
+>>> server.connect_ports('pwr-nema-5', 0, power, 'aa1')
 ```
