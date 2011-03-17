@@ -16,6 +16,7 @@ $ clusto-shell
 >>> PenguinServer("server1")
 PenguinServer(name=server1, type=server, driver=penguinserver)
 ```
+
 Great!  You've created a server named "server1", using the provided PenguinServer Driver.  This server has been automatically added to Clusto's database.  But the code above didn't keep track of the PenguinServer instance, so let's fetch it:
 
 ```pycon
