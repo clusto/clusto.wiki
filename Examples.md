@@ -52,9 +52,8 @@ Or, using list comprehensions:
 ```pycon
 >>> iplist = clusto.get_by_name('s0000').get_ips()
 >>> repr(iplist)
-```
     ['10.2.128.107']
-
+```
 # Find a host by MAC address
 
 ``` console
