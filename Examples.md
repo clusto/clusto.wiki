@@ -30,9 +30,9 @@ Using <tt>datacenter</tt> from the previous example:
 
 ```
 >>> servers = []
-    for rack in datacenter.contents(clusto_types=["rack"]):
-        for server in rack.contents(clusto_types=["server"]):
-            servers.append(server)
+>>>    for rack in datacenter.contents(clusto_types=["rack"]):
+>>>        for server in rack.contents(clusto_types=["server"]):
+>>>            servers.append(server)
 ```
 
 Or, using list comprehensions:
@@ -101,12 +101,12 @@ nic-eth(1)           mac = 00:11:22:33:44:55
 ``` pycon
 >>> web_pool = clusto.get_by_name("web")
 >>> for server in web_pool.contents(): \
-        rack = server.parents(clusto_types=["rack"]) \
-        datacenter = rack.parents(clusto_types=["datacenter"]) \
-        if datacenter.name == "colo3": \
-            print "Name: " + server.name \
-            print "Rack: " + rack.name \
-            print "Pos: " + str(rack.get_rack_and_u(server)['RU'])
+>>>        rack = server.parents(clusto_types=["rack"]) \
+>>>        datacenter = rack.parents(clusto_types=["datacenter"]) \
+>>>        if datacenter.name == "colo3": \
+>>>            print "Name: " + server.name \
+>>>            print "Rack: " + rack.name \
+>>>            print "Pos: " + str(rack.get_rack_and_u(server)['RU'])
 ```
 
 # Server Creation workflow
