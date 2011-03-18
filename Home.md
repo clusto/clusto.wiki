@@ -38,7 +38,7 @@ Clusto is bundled with tools to help you manage your infrastructure:
 * [[DHCP Server]]
 * [[SNMP Trap Listener]]
 * [[Pools]]
-* [[Transactions]]
+* [[Versioning and Transactions]]
 * [[Setting up a Dev Environment]]
 * [[Virtual Machines]]
 * [[RackFactory]]
