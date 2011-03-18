@@ -131,12 +131,12 @@ Let's make a new kind of rack.  This is going to be a half-height rack with just
 
 from clusto.drivers.locations.racks import BasicRack
 
-class AcmeHalfHeighRack(BasicRack):
+class AcmeHalfHeightRack(BasicRack):
     # Every Driver must specify a _clusto_type
     _clusto_type = "rack"
 
     # Every Driver must specify a unique _driver_name.  It should be a lowercase version of the Driver name.
-    _driver_name = "acmehalfheighrack"
+    _driver_name = "acmehalfheightrack"
 
     _properties = {'minu':1,
                    'maxu':20}
@@ -149,7 +149,7 @@ Let's create a new half-height rack:
 ```pycon
 >>> rack = AcmeHalfHeightRack("rack2")
 >>> rack
-AcmeHalfHeightRack(name=rack2, type=rack, driver=acmehalfheighrack)
+AcmeHalfHeightRack(name=rack2, type=rack, driver=acmehalfheightrack)
 ```
 
 The rack has been created and added to the database.  Now let's create a server and add it to the rack at position 10:
@@ -222,8 +222,8 @@ When we wrote our <tt>AcmeHalfHeightRack</tt> above, we included a class field c
 
 from clusto.drivers.locations.racks import BasicRack
 
-class AcmeHalfHeighRack(BasicRack):
-    _driver_name = "acmehalfheighrack"
+class AcmeHalfHeightRack(BasicRack):
+    _driver_name = "acmehalfheightrack"
 
     _properties = {'minu':1,
                    'maxu':20}
