@@ -1,6 +1,6 @@
 ## Setting up a Development Environment 
 
-    $ git clone git://github.com/digg/clusto.git
+    $ git clone git://github.com/clusto/clusto.git
     $ cd clusto
     $ mkdir env
     $ virtualenv env
