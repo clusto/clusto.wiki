@@ -21,6 +21,5 @@ Clusto currently supports three different types of “pools.” Pools are used t
 >>> server = PenguinServer("s0001")
 >>> development.insert(server)
 >>> production.insert(server)
-```
-
 PoolException: PenguinServer(name=s0001, type=server, driver=penguinserver) is already in UniquePool(s) [UniquePool(name=development, type=pool, driver=unique_pool)].
+```
