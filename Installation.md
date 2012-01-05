@@ -56,7 +56,7 @@ Clusto is built on top of SQLAlchemy and therefore should work with any backend 
 ### Creating tables
 Using the clusto-shell, create the tables.
     # clusto-shell
-    In [1]: init-clusto()
+    In [1]: init_clusto()
 
 
 ## Ready for more? [[See Using Clusto|Using-Clusto]]
