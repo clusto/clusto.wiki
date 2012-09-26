@@ -10,7 +10,7 @@ If you wanna get cranking really fast follow these simple steps:
     import clusto
     from clusto import script_helper
     ```
-2. Connect to the clusto database, you can specify whatever config file you want:
+2. Load the configuration file and connect to the clusto database, you can specify whatever config file you want:
     ```python
     conf = script_helper.load_config('/etc/clusto/clusto.conf')
     clusto.connect(conf)
