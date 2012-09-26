@@ -30,6 +30,7 @@ Clusto is bundled with tools to help you manage your infrastructure:
 * [[Installation]]
 * [[Using Clusto]]
 * [[Examples]]
+* [[Creating simple scripts]]
 
 ### Advanced Concepts 
 * [[Code Documentation]]
