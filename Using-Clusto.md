@@ -13,26 +13,26 @@ Creating a new Entity is easy: just create an instance of the Driver class:
 ```
 $ clusto-shell
 >>> from clusto.drivers import *
->>> PenguinServer("server1")
-PenguinServer(name=server1, type=server, driver=penguinserver)
+>>> BasicServer("server1")
+BasicServer(name=server1, type=server, driver=basicserver)
 ```
 
-Great!  You've created a server named "server1", using the provided PenguinServer Driver.  This server has been automatically added to Clusto's database.  But the code above didn't keep track of the PenguinServer instance, so let's fetch it:
+Great!  You've created a server named "server1", using the provided BasicServer Driver.  This server has been automatically added to Clusto's database.  But the code above didn't keep track of the BasicServer instance, so let's fetch it:
 
 ```pycon
 >>> server = clusto.get_by_name("server1")
 >>> server
-PenguinServer(name=server1, type=server, driver=penguinserver)
+BasicServer(name=server1, type=server, driver=basicserver)
 ```
 
-Clusto saw that the Entity's driver was PenguinServer, and it automatically instantiated an instance of PenguinServer to hold the Entity.
+Clusto saw that the Entity's driver was BasicServer, and it automatically instantiated an instance of BasicServer to hold the Entity.
 
 Let's build a small infrastructure by creating a network switch, a rack, and a datacenter:
 
 ```pycon
 >>> switch = Cisco2960("switch1")
->>> rack = APCRack("rack1")
->>> datacenter = EquinixDatacenter("datacenter1")
+>>> rack = BasicRack("rack1")
+>>> datacenter = BasicDatacenter("datacenter1")
 ```
 
 Clusto understands that one Entity can contain another.  Let's add the rack to the datacenter:
