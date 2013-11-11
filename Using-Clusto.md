@@ -8,10 +8,9 @@ Drivers for a number of types of hardware are shipped with Clusto.  These driver
 
 # Creating a Server
 
-Creating a new Entity is easy: just create an instance of the Driver class:
+Creating a new Entity is easy: just create an instance of the Driver class (in the ``clusto-shell``):
 
-```
-$ clusto-shell
+```pycon
 >>> from clusto.drivers import *
 >>> BasicServer("server1")
 BasicServer(name=server1, type=server, driver=basicserver)
@@ -30,7 +29,7 @@ Clusto saw that the Entity's driver was BasicServer, and it automatically instan
 Let's build a small infrastructure by creating a network switch, a rack, and a datacenter:
 
 ```pycon
->>> switch = Cisco2960("switch1")
+>>> switch = BasicNetworkSwitch("switch1")
 >>> rack = BasicRack("rack1")
 >>> datacenter = BasicDatacenter("datacenter1")
 ```
