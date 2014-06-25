@@ -31,7 +31,7 @@ puppet   class      None   site::ldap-client
 Manipulates the contents of pool objects:
 ```
 $ clusto pool create testing
-$ clusto pool insert s0245
+$ clusto pool insert testing s0245
 $ clusto pool show testing
 s0245
 $ clusto pool remove testing s0245
