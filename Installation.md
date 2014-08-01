@@ -16,12 +16,14 @@ You may need to install rpmdevtools beforehand, or run the rpmbuild as root:
     $ pip install clusto
 
 As root:
+
     # python setup.py install
     # mkdir /etc/clusto /var/lib/clusto
     # cp conf/* /etc/clusto/
     # cp contrib/* /var/lib/clusto/
 
 You may need to install additional python libraries for certain features of clusto to function properly.
+
     * SQLAlchemy: [[http://www.sqlalchemy.org/]]
     * setuptools: [[http://peak.telecommunity.com/]]
     * scapy: [[http://www.secdev.org/projects/scapy/doc/]]
@@ -31,25 +33,29 @@ You may need to install additional python libraries for certain features of clus
     * libvirt: [[http://libvirt.org/]]
     * simplejson: [[http://code.google.com/p/simplejson/]]
 
-## Configuration 
+## Configuration
+
 Clusto is built on top of SQLAlchemy and therefore should work with any backend database available to that library. For the same of simplicity, the following documentation assumes you are using a MySQL backend.
 
 ### Create a MySQL database
+
     # aptitude install mysql-server
     # aptitude install python-mysqldb
     # mysql -u root
-
     mysql> CREATE DATABASE clusto;
     mysql> GRANT ALL PRIVILEGES ON clusto.* TO 'clustouser'@'localhost' IDENTIFIED BY 'clustopass';
     mysql> FLUSH PRIVILEGES;
 
 ### Configure clusto.conf
-    vi /etc/clusto/clusto.conf
+
+    # vi /etc/clusto/clusto.conf
     [clusto]
     dsn = mysql://clustouser:clustopass@127.0.0.1/clusto
 
 ### Creating tables
+
 Using the clusto-shell, create the tables.
+
     # clusto-shell
     In [1]: init_clusto()
 
