@@ -1,12 +1,3 @@
-## From a debian package
-Add the following to your /etc/apt/sources.list
-
-     deb http://mirrors.digg.com/digg digg-public-lenny main contrib non-free
-
-Update the index and install clusto:
-    # aptitude update
-    # aptitude install clusto
-
 ## Building an rpm package
 You may need to install rpmdevtools beforehand, or run the rpmbuild as root:
 
@@ -16,9 +7,13 @@ You may need to install rpmdevtools beforehand, or run the rpmbuild as root:
 
 ## From source 
 
-    $ git clone git://github.com/digg/clusto.git
+    $ git clone git://github.com/clusto/clusto.git
     $ cd clusto
     $ python setup.py build
+
+## From pypi 
+
+    $ pip install clusto
 
 As root:
     # python setup.py install
