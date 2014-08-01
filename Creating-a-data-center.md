@@ -11,7 +11,7 @@ class EquinixDatacenter(BasicDatacenter):
        _driver_name = 'equinixdatacenter'
 ```
 
-Add the following to src/clusto/drivers/locations/datacenters/__init__.py:
+Add the following to src/clusto/drivers/locations/datacenters/\_\_init\_\_.py:
 
 ```pycon
 from equinixdatacenter import *
