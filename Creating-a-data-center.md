@@ -1,7 +1,7 @@
 Clusto comes ready to use with Basic drivers for a variety of entities and devices most systems engineers are familiar with. These Basic drivers can be used directly if only basic functionality is desired, but are intended to be subclassed and overridden with different variables and method. It is considered a best practice to create subclasses in case you need to customize a driver later on. This is an example of a custom datacenter driver representing a colocation facility. (src/clusto/drivers/locations/datacenters/equinixdatacenter.py):
 
 ```pycon
->>> from basicdatacenter import BasicDatacenter
+>>> from clusto.drivers import BasicDatacenter
 
 class EquinixDatacenter(BasicDatacenter):
        '''
