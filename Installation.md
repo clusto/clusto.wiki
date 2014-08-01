@@ -1,19 +1,8 @@
-## Building an rpm package
-You may need to install rpmdevtools beforehand, or run the rpmbuild as root:
-
-    $ cd rpm/
-    $ ./make_tarball.sh
-    $ rpmbuild -ta clusto-$VERSION.tar.gz
-
 ## From source 
 
     $ git clone git://github.com/clusto/clusto.git
     $ cd clusto
     $ python setup.py build
-
-## From pypi 
-
-    $ pip install clusto
 
 As root:
 
@@ -21,6 +10,10 @@ As root:
     # mkdir /etc/clusto /var/lib/clusto
     # cp conf/* /etc/clusto/
     # cp contrib/* /var/lib/clusto/
+
+## From pypi 
+
+    $ pip install clusto
 
 You may need to install additional python libraries for certain features of clusto to function properly.
 
