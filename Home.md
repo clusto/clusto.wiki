@@ -19,7 +19,6 @@ Clusto is bundled with tools to help you manage your infrastructure:
 * List hardware
 * Get information about hardware
 * Automatically discover newly added hosts
-* Puppet integration
 * Power-cycle via smart PDU
 * Serve DHCP based on information stored in clusto
 * and [more...](https://github.com/clusto/clusto/tree/master/src/scripts)
